@@ -17,6 +17,31 @@ def get_db():
     return db
 
 
+class DuplicateEmailError(Exception):
+    """The email address already belongs to an account."""
+
+
+def create_user(name, email, password_hash):
+    with closing(get_db()) as db, db:
+        cursor = db.execute(
+            """
+            INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)
+            ON CONFLICT(email) DO NOTHING
+            """,
+            (name, email, password_hash),
+        )
+        if cursor.rowcount == 0:
+            raise DuplicateEmailError
+        return cursor.lastrowid
+
+
+def get_user_by_email(email):
+    with closing(get_db()) as db:
+        return db.execute(
+            "SELECT id, email, password_hash FROM users WHERE email = ?", (email,)
+        ).fetchone()
+
+
 def init_db():
     with closing(get_db()) as db, db:
         db.execute("BEGIN")

@@ -45,7 +45,9 @@
     <p>Spendly helps you log expenses, spot patterns, and stay<br>
         on budget — without the spreadsheet headache.</p>
     <div class="hero-links">
+        {% if 'user_id' not in session %}
         <a href="{{ url_for('register') }}">Create free account</a>
+        {% endif %}
         <a id="demo-link" href="https://www.youtube.com/embed/M7lc1UVf-VE"
            aria-haspopup="dialog" aria-controls="demo-dialog">See how it works</a>
     </div>
@@ -127,6 +129,7 @@
     </div>
 </section>
 
+{% if 'user_id' not in session %}
 <section class="cta-section">
     <div class="cta-inner">
         <h2 class="cta-title">Ready to take control?</h2>
@@ -134,5 +137,6 @@
         <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
     </div>
 </section>
+{% endif %}
 
 {% endblock %}
